@@ -120,13 +120,13 @@ To troubleshoot failures, see the `docker/response.txt` file and the gateway log
 
 ## Publishing
 
-Update the tag within each rockspec file to a new version, eg v1.0.2, then rename the rockspec files.\
+Update the tag within each rockspec file to a new version, eg v1.1.0, then rename the rockspec files.\
 Then check changes into GitHub, then create a new tag:
 
 ```
-git tag v1.0.2
+git tag v1.1.0
 git push --tags
 ```
 
-Login to luarocks.org as curityio and upload the latest rockspec file.\
+Login to luarocks.org as curity.io and upload the latest rockspec file.\
 luarocks install will then work for customers.
