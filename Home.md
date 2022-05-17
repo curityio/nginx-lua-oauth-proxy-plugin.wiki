@@ -129,5 +129,5 @@ git push --tags
 ```
 
 Login to luarocks.org as curity.io and upload the latest rockspec file.\
-Further options on publishing are available in the [Lua wiki](https://github.com/luarocks/luarocks/wiki/Creating-a-rock).\
-luarocks install will then work for customers.
+luarocks install will then work for customers.\
+Further options on publishing are available in the [Lua wiki](https://github.com/luarocks/luarocks/wiki/Creating-a-rock).
