@@ -128,6 +128,6 @@ git tag v1.1.0
 git push --tags
 ```
 
-Login to luarocks.org as curity.io and upload the latest rockspec file.\
+Login to luarocks.org with the curity luarocks account and upload the latest rockspec files.\
 luarocks install will then work for customers.\
 Further options on publishing are available in the [Lua wiki](https://github.com/luarocks/luarocks/wiki/Creating-a-rock).
