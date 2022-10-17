@@ -5,10 +5,11 @@ If you are interested in extending the plugin, the same instructions can be foll
 
 ## Prerequisites
 
-First install OpenResty and the Perl test framework as prerequisites:
+First install OpenResty, the OpenSSL module and the Perl test framework as prerequisites:
 
 ```bash
 brew install openresty/brew/openresty
+opm install fffonion/lua-resty-openssl
 sudo cpan Test::Nginx
 ```
 
