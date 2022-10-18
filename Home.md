@@ -90,13 +90,13 @@ If you get cryptic permission errors or locked files, delete the `t/servroot` fo
 
 ## Deploy the Plugin
 
-Run OpenResty and the plugin, with a configuration that routes to a minimal JWT secured API:
+Run OpenResty and the plugin:
 
 ```bash
 ./docker/deploy.sh openresty
 ```
 
-Or run Kong and the plugin, with a configuration that routes to a minimal REST API:
+Or run Kong and the plugin:
 
 ```bash
 ./docker/deploy.sh kong
@@ -139,6 +139,6 @@ Login to luarocks.org with the curity luarocks account and upload the latest roc
 These commands will then work for customers:
 
 ```text
-luarocks install kong-phantom-token 1.3.0
-luarocks install lua-resty-phantom-token 1.3.0
+luarocks install kong-oauth-proxy 1.3.0
+luarocks install lua-resty-oauth-proxy 1.3.0
 ```
