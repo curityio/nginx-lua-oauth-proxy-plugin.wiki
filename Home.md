@@ -128,7 +128,7 @@ To troubleshoot failures, see the `docker/response.txt` file and the gateway log
 
 Search for instances of the current version in the rockspec file, READMEs and the Kong handler class.\
 Update them to the new version, eg 1.3.0, then rename the rockspec files.\
-Then check changes into GitHub, then create a new tag:
+Then check changes into GitHub, and create a new tag matching that in the rockspec files:
 
 ```
 git tag v1.3.0 -m "A message containing details for this release"
