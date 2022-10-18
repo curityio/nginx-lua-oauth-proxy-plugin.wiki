@@ -131,7 +131,7 @@ Update them to the new version, eg 1.3.0, then rename the rockspec files.\
 Then check changes into GitHub, then create a new tag:
 
 ```
-git tag v1.3.0
+git tag v1.3.0 -m "A message containing details for this release"
 git push --tags
 ```
 
