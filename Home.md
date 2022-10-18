@@ -5,7 +5,9 @@ If you are interested in extending the plugin, the same instructions can be foll
 
 ## Prerequisites
 
-First install OpenResty, the OpenSSL module and the Perl test framework as prerequisites:
+A Perl test framework is used that runs against NGINX with the LUA module enabled.\
+On macOS is so this by installing OpenResty, the plugin dependencies and the test framework.\
+Also ensure that Docker is installed, since it is used for deployment and testing:
 
 ```bash
 brew install openresty/brew/openresty
@@ -16,13 +18,14 @@ sudo cpan Test::Nginx
 OpenResty will then point to an nginx instance at a path such as this.
 
 ```text
-/usr/local/Cellar/openresty/1.19.9.1_2/nginx/sbin
+/usr/local/Cellar/openresty/1.21.4.1_1/nginx/sbin
 ```
 
 ## Run Unit Tests
 
 The `prove` utility can then be run to execute tests in the project's `t` folder.\
-Ensure that `test.sh` points to the correct OpenResty root location and then run it:
+Ensure that the root `test.sh` points to your OpenResty root location, then run the script.\
+Detailed tests are then run against the plugin, with different configurations:
 
 ```bash
 ./test.sh
@@ -32,7 +35,7 @@ Ensure that `test.sh` points to the correct OpenResty root location and then run
 
 Each test spins up an instance of NGINX under the `t/servroot` folder which runs on the default test port of 1984.\
 Tests that are expected to succeed use proxy_pass to route to a target that runs after the module and simply returns.\
-This example returns the decrypted access token as a target API response header, to support assertions.
+This example returns a decrypted opaque access token as a target API response header, to support assertions.
 
 ```nginx
 location /t {
@@ -99,6 +102,7 @@ Or run Kong and the plugin, with a configuration that routes to a minimal REST A
 ./docker/deploy.sh kong
 ```
 
+In both cases a minimal API is also deployed, for end-to-end testing.\
 Call the API at http://localhost:3000, which will initially return an unauthorized error.\
 The gateway logs are visible in the terminal window for troubleshooting.
 
@@ -109,9 +113,10 @@ curl -i -X GET http://localhost:3000/api \
 -H "cookie: example-at=$AT_COOKIE"
 ```
 
-## Run HTTP Tests
+## Run HTTP Smoke Tests
 
-Next run some curl based tests in another terminal window:
+Next run some curl based tests in another terminal window.\
+Only a handful of sanity tests are run against the deployed system:
 
 ```bash
 ./docker/test.sh
@@ -121,14 +126,19 @@ To troubleshoot failures, see the `docker/response.txt` file and the gateway log
 
 ## Publishing
 
-Update the tag within each rockspec file to a new version, eg v1.1.0, then rename the rockspec files.\
+Search for instances of the current version in the rockspec file, READMEs and the Kong handler class.\
+Update them to the new version, eg 1.3.0, then rename the rockspec files.\
 Then check changes into GitHub, then create a new tag:
 
 ```
-git tag v1.1.0
+git tag v1.3.0
 git push --tags
 ```
 
 Login to luarocks.org with the curity luarocks account and upload the latest rockspec files.\
-luarocks install will then work for customers.\
-Further options on publishing are available in the [Lua wiki](https://github.com/luarocks/luarocks/wiki/Creating-a-rock).
+These commands will then work for customers:
+
+```text
+luarocks install kong-phantom-token 1.3.0
+luarocks install lua-resty-phantom-token 1.3.0
+```
