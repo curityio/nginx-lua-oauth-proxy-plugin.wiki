@@ -103,14 +103,26 @@ Or run Kong and the plugin:
 ```
 
 In both cases a minimal API is also deployed, for end-to-end testing.\
-Call the API via the gateway at http://localhost:3000, which will initially return an unauthorized error.\
-The gateway logs are visible in the terminal window for troubleshooting.
+Call the API via the gateway at http://localhost:3000:
 
 ```curl
 AT_COOKIE='AcYBf995tTBVsLtQLvOuLUZXHm2c-XqP8t7SKmhBiQtzy5CAw4h_RF6rXyg6kHrvhb8x4WaLQC6h3mw6a3O3Q9A'
 curl -i -X GET http://localhost:3000/api \
 -H "origin: http://www.example.com" \
 -H "cookie: example-at=$AT_COOKIE"
+```
+
+This will return an unauthorized error with a response similar to this.\
+The gateway logs will be visible in the terminal window for troubleshooting.
+
+```text
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+access-control-allow-origin: http://www.example.com
+access-control-allow-credentials: true
+vary: origin
+
+{"code":"unauthorized", "message":"Access denied due to missing or invalid credentials"}
 ```
 
 ## Run HTTP Smoke Tests
